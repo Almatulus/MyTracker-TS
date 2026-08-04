@@ -13,11 +13,11 @@ function handleClick() {
 
 <template>
   <header
-    class="sticky top-0 z-50 flex items-center justify-between p-2 border-b border-gray-400 bg-white"
+    class="sticky top-0 z-50 flex items-center justify-between border-b border-gray-400 bg-white p-2"
   >
-    <a :href="`#${PAGE_TIMELINE}`" class="flex items-center" @click="handleClick">
+    <a :href="`#${PAGE_TIMELINE}`" class="flex items-center rounded" @click="handleClick">
       <VIcon :name="ICON_CLOCK" class="w-10" />
-      <p class="font-semibold">MyTracker</p>
+      <p class="font-semibold">AlmaTracker</p>
     </a>
 
     <TheHeaderProgress />

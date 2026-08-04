@@ -1,4 +1,4 @@
-import { APP_NAME } from '../constants'
+import { LOCAL_STORAGE_KEY } from '../constants'
 import { today } from './time'
 import { activeTimelineItem, timelineItems, initializeTimelineItems } from './timelineItems'
 import { activities, initializeActivities } from './activities'
@@ -14,7 +14,7 @@ export function syncState(shouldLoad = true) {
 
 function saveState() {
   localStorage.setItem(
-    APP_NAME,
+    LOCAL_STORAGE_KEY,
     JSON.stringify({
       timelineItems: timelineItems.value,
       activities: activities.value,
@@ -33,7 +33,7 @@ function loadState() {
 }
 
 function loadFromLocalStorage() {
-  const serializedState = localStorage.getItem(APP_NAME)
+  const serializedState = localStorage.getItem(LOCAL_STORAGE_KEY)
 
   return serializedState ? JSON.parse(serializedState) : {}
 }

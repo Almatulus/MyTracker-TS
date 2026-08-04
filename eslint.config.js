@@ -4,11 +4,12 @@ import js from '@eslint/js'
 import pluginVue from 'eslint-plugin-vue'
 import pluginOxlint from 'eslint-plugin-oxlint'
 import skipFormatting from 'eslint-config-prettier/flat'
+import vueTs from '@vue/eslint-config-typescript'
 
 export default defineConfig([
   {
     name: 'app/files-to-lint',
-    files: ['**/*.{vue,js,mjs,jsx}'],
+    files: ['**/*.{vue,js,mjs,jsx,ts,tsx}'],
   },
 
   globalIgnores(['**/dist/**', '**/dist-ssr/**', '**/coverage/**']),
@@ -21,8 +22,20 @@ export default defineConfig([
     },
   },
 
+  {
+    rules: {
+      '@typescript-eslint/no-unused-expressions': [
+        'error',
+        {
+          allowTernary: true,
+        },
+      ],
+    },
+  },
+
   js.configs.recommended,
   ...pluginVue.configs['flat/essential'],
+  ...vueTs(),
 
   ...pluginOxlint.buildFromOxlintConfigFile('.oxlintrc.json'),
 
