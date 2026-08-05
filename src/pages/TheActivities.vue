@@ -8,7 +8,7 @@ import { ICON_FACE_FROWN } from '@/modules/icons'
 
 <template>
   <div class="flex grow flex-col px-2">
-    <ul v-if="activities.length" class="divide-y grow">
+    <ul v-if="activities.length" class="grow divide-y">
       <ActivityItem v-for="activity in activities" :key="activity.id" :activity="activity" />
     </ul>
 

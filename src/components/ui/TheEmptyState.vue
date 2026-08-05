@@ -17,7 +17,7 @@ defineProps({
 </script>
 
 <template>
-  <div class="flex flex-col items-center justify-center gap-3 grow">
+  <div class="flex grow flex-col items-center justify-center gap-3">
     <VIcon :name="iconName" class="h-25 text-gray-900" />
     <span class="text-gray-700">{{ text }}</span>
   </div>

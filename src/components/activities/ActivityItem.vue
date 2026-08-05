@@ -39,9 +39,9 @@ function resetAndDeleteActivity(activity) {
 </script>
 
 <template>
-  <li class="flex flex-col column gap-3 py-4">
+  <li class="column flex flex-col gap-3 py-4">
     <div class="flex items-center justify-between">
-      <span class="truncate text-l">{{ activity.name }}</span>
+      <span class="text-l truncate">{{ activity.name }}</span>
       <VButton @click="resetAndDeleteActivity(activity)" type="negative" class="p-1">
         <VIcon :name="ICON_TRASH" class="h-6" />
       </VButton>

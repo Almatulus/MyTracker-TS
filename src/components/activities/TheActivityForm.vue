@@ -30,7 +30,7 @@ async function submit() {
       v-model="activityName"
       type="text"
       placeholder="Type action name"
-      class="w-full p-1 outline rounded text-md focus:outline-blue-500"
+      class="text-md w-full rounded p-1 outline focus:outline-blue-500"
     />
     <VButton :type="BUTTON_TYPE_PRIMARY" :disabled="!activityName.trim()">
       <VIcon :name="ICON_PLUS" class="h-8" />

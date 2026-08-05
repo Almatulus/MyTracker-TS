@@ -36,7 +36,7 @@ const formattedSeconds = computed(() => formatSeconds(props.timelineItem.activit
       <VIcon :name="ICON_ARROW_PATH" />
     </VButton>
 
-    <span class="rounded bg-gray-200 px-2 py-1 flex grow font-mono text-lg">{{
+    <span class="flex grow rounded bg-gray-200 px-2 py-1 font-mono text-lg">{{
       formattedSeconds
     }}</span>
 

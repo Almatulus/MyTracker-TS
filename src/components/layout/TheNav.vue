@@ -4,7 +4,7 @@ import { MENU_ITEMS } from '@/constants.js'
 </script>
 
 <template>
-  <nav class="sticky bottom-0 bg-white border-t border-gray-400">
+  <nav class="sticky bottom-0 border-t border-gray-400 bg-white">
     <ul class="flex items-center justify-around">
       <NavItem v-for="menuItem in MENU_ITEMS" :key="menuItem.page" :menu-item="menuItem" />
     </ul>

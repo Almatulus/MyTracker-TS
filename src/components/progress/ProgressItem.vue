@@ -17,7 +17,7 @@ const { colorClasses, percent, progressTag } = useProgress(props.activity)
 <template>
   <li class="flex flex-col gap-1 p-4">
     <div class="truncate text-lg">{{ activity.name }}</div>
-    <div class="bg-neutral-200 h-5 overflow-hidden rounded">
+    <div class="h-5 overflow-hidden rounded bg-neutral-200">
       <div
         class="h-full"
         :class="['transition-all', colorClasses]"

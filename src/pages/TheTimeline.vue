@@ -9,7 +9,7 @@ onActivated(scrollToCurrentHour)
 </script>
 
 <template>
-  <div class="mt-10 relative">
+  <div class="relative mt-10">
     <TheTimelineIndicator />
     <ul>
       <TimelineItem

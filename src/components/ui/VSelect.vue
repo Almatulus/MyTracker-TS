@@ -25,7 +25,7 @@ const model = defineModel({
 
 <template>
   <div class="flex gap-2">
-    <select v-model="model" class="w-full truncate rounded bg-gray-200 py-1 px-2 text-xl">
+    <select v-model="model" class="w-full truncate rounded bg-gray-200 px-2 py-1 text-xl">
       <option :value="null" disabled>{{ placeholder }}</option>
       <option v-for="{ value, label } in options" :key="value" :value="value">
         {{ label }}

@@ -32,7 +32,7 @@ defineExpose({
 </script>
 
 <template>
-  <li ref="liRef" class="relative flex flex-col gap-2 border-t border-gray-200 py-10 px-4">
+  <li ref="liRef" class="relative flex flex-col gap-2 border-t border-gray-200 px-4 py-10">
     <VSelect v-model="modelValue" :options="activitySelectOptions" placeholder="Rest" />
     <TimelineHour
       :hour="props.timelineItem.hour"
