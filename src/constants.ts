@@ -1,9 +1,8 @@
 import { generatePeriodSelectOptions } from './functions'
 import { ICON_CHART_BAR, ICON_CLOCK, ICON_LIST_BULLET } from './modules/icons'
+import type { PageName } from './types'
 
 export const LOCAL_STORAGE_KEY: string = 'AlmaTracker'
-
-type PageName = typeof PAGE_TIMELINE | typeof PAGE_ACTIVITIES | typeof PAGE_PROGRESS
 
 interface MenuItem {
   page: PageName
