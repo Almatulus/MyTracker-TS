@@ -6,19 +6,19 @@ import {
 } from '@/constants'
 import { computed, ref } from 'vue'
 
-export const now = ref(today())
+export const now = ref<Date>(today())
 
-const midnight = computed(() => new Date(now.value).setHours(0, 0, 0, 0))
+const midnight = computed((): number => new Date(now.value).setHours(0, 0, 0, 0))
 
-export const secondsSinceMidnightInPercent = computed(() => {
+export const secondsSinceMidnightInPercent = computed((): number => {
   return (HUNDRED_PERCENT * secondsSinceMidnight.value) / SECONDS_IN_DAY
 })
 
-export function today() {
+export function today(): Date {
   return new Date()
 }
 
-export function tomorrow() {
+export function tomorrow(): Date {
   const tomorrow = new Date()
 
   tomorrow.setDate(tomorrow.getDate() + 1)
@@ -26,21 +26,25 @@ export function tomorrow() {
   return tomorrow
 }
 
-export function isToday(date) {
+export function isToday(date: Date): boolean {
   return date.toDateString() === today().toDateString()
 }
 
-const secondsSinceMidnight = computed(() => (now.value - midnight.value) / MILLISECONDS_IN_SECOND)
+const secondsSinceMidnight = computed(
+  (): number => ((now.value as any) - midnight.value) / MILLISECONDS_IN_SECOND,
+)
 
-export function startCurrentDateTimer() {
+export function startCurrentDateTimer(): void {
   setInterval(
-    () => (now.value = today()),
+    (): void => {
+      now.value = today()
+    },
 
     MILLISECONDS_IN_SECOND,
   )
 }
 
-export function endOfHour(date) {
+export function endOfHour(date: Date): Date {
   const endOfHour = new Date(date)
 
   endOfHour.setTime(endOfHour.getTime() + SECONDS_IN_HOUR * MILLISECONDS_IN_SECOND)
@@ -50,6 +54,6 @@ export function endOfHour(date) {
   return endOfHour
 }
 
-export function toSeconds(milliseconds) {
+export function toSeconds(milliseconds: number): number {
   return Math.round(milliseconds / MILLISECONDS_IN_SECOND)
 }
