@@ -3,8 +3,9 @@ import { today } from './time'
 import { activeTimelineItem, timelineItems, initializeTimelineItems } from './timelineItems'
 import { activities, initializeActivities } from './activities'
 import { startTimelineItemTimer, stopTimelineItemTimer } from './timelineItemTimer'
+import { State } from '../types'
 
-export function syncState(shouldLoad = true) {
+export function syncState(shouldLoad = true): void {
   shouldLoad ? loadState() : saveState()
 
   if (activeTimelineItem.value) {
@@ -12,7 +13,7 @@ export function syncState(shouldLoad = true) {
   }
 }
 
-function saveState() {
+function saveState(): void {
   localStorage.setItem(
     LOCAL_STORAGE_KEY,
     JSON.stringify({
@@ -23,7 +24,7 @@ function saveState() {
   )
 }
 
-function loadState() {
+function loadState(): void {
   // Загрузка данных из localstorage
   const state = loadFromLocalStorage()
   //Инициализация timelineItems
@@ -32,8 +33,6 @@ function loadState() {
   initializeActivities(state)
 }
 
-function loadFromLocalStorage() {
-  const serializedState = localStorage.getItem(LOCAL_STORAGE_KEY)
-
-  return serializedState ? JSON.parse(serializedState) : {}
+function loadFromLocalStorage(): State {
+  return JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) ?? '{}')
 }
