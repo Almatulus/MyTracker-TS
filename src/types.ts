@@ -17,4 +17,11 @@ export interface ActivitySelectOption {
   value: string
 }
 
+export interface TimelineItem {
+  activityId: string | null
+  activitySeconds: number
+  hour: number
+  isActive: boolean
+}
+
 export type PageName = typeof PAGE_TIMELINE | typeof PAGE_ACTIVITIES | typeof PAGE_PROGRESS
