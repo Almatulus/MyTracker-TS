@@ -1,13 +1,8 @@
 import { generatePeriodSelectOptions } from './functions'
 import { ICON_CHART_BAR, ICON_CLOCK, ICON_LIST_BULLET } from './modules/icons'
-import type { PageName } from './types'
+import type { MenuItem, ButtonType } from './types'
 
 export const LOCAL_STORAGE_KEY: string = 'AlmaTracker'
-
-interface MenuItem {
-  page: PageName
-  icon: any
-}
 
 export const PAGE_TIMELINE = 'timeline'
 export const PAGE_ACTIVITIES = 'activities'
@@ -27,13 +22,6 @@ export const MENU_ITEMS: MenuItem[] = [
     icon: ICON_CHART_BAR,
   },
 ]
-
-type ButtonType =
-  | typeof BUTTON_TYPE_NEUTRAL
-  | typeof BUTTON_TYPE_PRIMARY
-  | typeof BUTTON_TYPE_DANGER
-  | typeof BUTTON_TYPE_NEGATIVE
-  | typeof BUTTON_TYPE_SUCCESS
 
 export const BUTTON_TYPE_NEUTRAL: string = 'neutral'
 export const BUTTON_TYPE_PRIMARY: string = 'primary'
