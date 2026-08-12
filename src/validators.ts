@@ -51,7 +51,7 @@ export function isIconValid(icon: any): boolean {
   return Object.hasOwn(ICONS, icon)
 }
 
-export function isNumber(value: any): boolean {
+export function isNumber(value: number): boolean {
   return typeof value === 'number'
 }
 

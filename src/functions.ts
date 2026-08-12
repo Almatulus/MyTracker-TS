@@ -6,14 +6,10 @@ import {
   MINUTES_IN_HOUR,
   SECONDS_IN_MINUTE,
 } from './constants.js'
+import { type PeriodSelectOption, ProgressColorClass } from './types.js'
 
 export function generateId(): string {
   return Date.now().toString(36) + Math.random().toString(36).substring(2)
-}
-
-interface PeriodSelectOption {
-  value: number
-  label: string
 }
 
 export function generatePeriodSelectOptions(): PeriodSelectOption[] {
@@ -25,13 +21,6 @@ export function generatePeriodSelectOptions(): PeriodSelectOption[] {
     value: period * SECONDS_IN_MINUTE,
     label: generatePeriodSelectOptionsLabel(period),
   }))
-}
-
-enum ProgressColorClass {
-  RED = 'bg-red-500',
-  YELLOW = 'bg-yellow-500',
-  BLUE = 'bg-blue-500',
-  GREEN = 'bg-green-500',
 }
 
 export function getProgressColorClasses(progress: number): ProgressColorClass {

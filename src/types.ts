@@ -46,3 +46,15 @@ export type ButtonType =
   | typeof BUTTON_TYPE_DANGER
   | typeof BUTTON_TYPE_NEGATIVE
   | typeof BUTTON_TYPE_SUCCESS
+
+export interface PeriodSelectOption {
+  value: number
+  label: string
+}
+
+export enum ProgressColorClass {
+  RED = 'bg-red-500',
+  YELLOW = 'bg-yellow-500',
+  BLUE = 'bg-blue-500',
+  GREEN = 'bg-green-500',
+}
