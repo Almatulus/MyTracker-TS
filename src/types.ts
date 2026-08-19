@@ -10,7 +10,7 @@ import {
 } from './constants'
 
 export interface State {
-  timelineItems: any[]
+  timelineItems: TimelineItem[]
   activities: Activity[]
   lastActiveAt: Date
 }
@@ -21,13 +21,13 @@ export interface Activity {
   secondsToComplete: number
 }
 
-export interface ActivitySelectOption {
+export interface SelectOption<T = string> {
   label: string
-  value: string
+  value: T
 }
 
 export interface TimelineItem {
-  activityId: string | null
+  activityId: Activity['id'] | null
   activitySeconds: number
   hour: number
   isActive: boolean
@@ -46,11 +46,6 @@ export type ButtonType =
   | typeof BUTTON_TYPE_DANGER
   | typeof BUTTON_TYPE_NEGATIVE
   | typeof BUTTON_TYPE_SUCCESS
-
-export interface PeriodSelectOption {
-  value: number
-  label: string
-}
 
 export enum ProgressColorClass {
   RED = 'bg-red-500',

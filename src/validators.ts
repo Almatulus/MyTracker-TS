@@ -1,13 +1,6 @@
 import { BUTTON_TYPES, MENU_ITEMS, HOURS_PER_DAY, MIDNIGHT_HOUR } from './constants'
 import { ICONS } from './modules/icons'
-import type {
-  Activity,
-  ActivitySelectOption,
-  ButtonType,
-  MenuItem,
-  PageName,
-  TimelineItem,
-} from './types'
+import type { Activity, ButtonType, MenuItem, PageName, TimelineItem } from './types'
 
 export function isPageValid(page: PageName): boolean {
   return MENU_ITEMS.some((menuItem) => menuItem.page === page)
@@ -31,11 +24,11 @@ export function isActivityItemValid({ id, name, secondsToComplete }: Activity): 
   )
 }
 
-export function validateSelectOptions(options: ActivitySelectOption[]): boolean {
+export function validateSelectOptions(options: any[]): boolean {
   return options.every(isSelectOptionValid)
 }
 
-function isSelectOptionValid({ value, label }: ActivitySelectOption): boolean {
+function isSelectOptionValid({ value, label }: any): boolean {
   return (isNumber(value) || isNotEmptyString(value)) && isNotEmptyString(label)
 }
 

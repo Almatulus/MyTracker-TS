@@ -21,7 +21,7 @@ export function startTimelineItemTimer(timelineItem?: TimelineItem): void {
 }
 
 export function stopTimelineItemTimer(): void {
-  updateTimelineItem(activeTimelineItem as any.value, { isActive: false })
+  updateTimelineItem(activeTimelineItem.value as any, { isActive: false })
 
   clearInterval(timelineItemTimer.value)
 

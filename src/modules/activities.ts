@@ -1,10 +1,10 @@
 import { ref, computed } from 'vue'
 import { HUNDRED_PERCENT } from '../constants'
-import type { Activity, ActivitySelectOption } from '../types'
+import type { Activity, SelectOption } from '../types'
 
 export const activities = ref<Activity[]>([])
 
-export const activitySelectOptions = computed<ActivitySelectOption[]>(() =>
+export const activitySelectOptions = computed<SelectOption[]>(() =>
   generateActivitySelectOptions(activities.value),
 )
 
@@ -48,8 +48,8 @@ const totalActivitySecondsToComplete = computed<number>(() => {
     }, 0)
 })
 
-function generateActivitySelectOptions(activities: Activity[]): ActivitySelectOption[] {
-  return activities.map((activity): ActivitySelectOption => {
+function generateActivitySelectOptions(activities: Activity[]): SelectOption[] {
+  return activities.map((activity): SelectOption => {
     return {
       label: activity.name,
       value: activity.id,
