@@ -1,6 +1,6 @@
 <script setup>
 import { isActivityItemValid } from '@/validators'
-import { useProgress } from '@/composables/progress'
+import { useProgress } from '@/composables/progress.ts'
 import { HUNDRED_PERCENT } from '@/constants'
 
 const props = defineProps({

@@ -8,10 +8,6 @@ export function useTotalProgress(): {
   percent: ComputedRef<number>
   colorClasses: ComputedRef<ProgressColorClass>
 } {
-  const percent = computed((): number => calculateCompletionPercentage(totalTrackedSeconds.value))
-
-  const colorClasses = computed((): ProgressColorClass => getProgressColorClasses(percent.value))
-
   const totalTrackedSeconds = computed((): number => {
     return trackedActivities.value
       .map((activity): number =>
@@ -22,6 +18,11 @@ export function useTotalProgress(): {
       )
       .reduce((total, seconds): number => total + seconds, 0)
   })
+
+  const percent = computed((): number => calculateCompletionPercentage(totalTrackedSeconds.value))
+
+  const colorClasses = computed((): ProgressColorClass => getProgressColorClasses(percent.value))
+
   return {
     percent,
     colorClasses,

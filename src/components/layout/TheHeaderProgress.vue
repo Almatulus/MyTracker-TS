@@ -4,7 +4,7 @@ import { routeTo } from '@/modules/router.js'
 import VIcon from '../ui/VIcon.vue'
 import { ICON_CHECK_CIRCLE } from '@/modules/icons.js'
 import { computed } from 'vue'
-import { useTotalProgress } from '@/composables/total-progress.js'
+import { useTotalProgress } from '@/composables/total-progress.ts'
 
 const { percent, colorClasses } = useTotalProgress()
 
