@@ -1,6 +1,6 @@
 import { ref, computed } from 'vue'
 import { HUNDRED_PERCENT } from '../constants'
-import type { Activity, SelectOption } from '../types'
+import type { Activity, SelectOption, State } from '../types'
 
 export const activities = ref<Activity[]>([])
 
@@ -12,11 +12,11 @@ export const trackedActivities = computed<Activity[]>(() =>
   activities.value.filter((activity): boolean => activity.secondsToComplete !== 0),
 )
 
-export function initializeActivities(state: any): void {
+export function initializeActivities(state: State): void {
   activities.value = state.activities || []
 }
 
-export function updateActivity(activity: Activity, fields: any): Activity {
+export function updateActivity(activity: Activity, fields: Partial<Activity>): Activity {
   return Object.assign(activity, fields)
 }
 

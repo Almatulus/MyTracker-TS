@@ -21,7 +21,10 @@ watch<Date>(now, (after, before): void => {
   }
 })
 
-export function updateTimelineItem(timelineItem: TimelineItem, fields: any): TimelineItem {
+export function updateTimelineItem(
+  timelineItem: TimelineItem,
+  fields: Partial<TimelineItem>,
+): TimelineItem {
   return Object.assign(timelineItem, fields)
 }
 

@@ -37,7 +37,7 @@ export type PageName = typeof PAGE_TIMELINE | typeof PAGE_ACTIVITIES | typeof PA
 
 export interface MenuItem {
   page: PageName
-  icon: any
+  icon: string
 }
 
 export type ButtonType =
