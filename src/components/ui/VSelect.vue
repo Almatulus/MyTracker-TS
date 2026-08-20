@@ -1,26 +1,15 @@
-<script setup>
+<script setup lang="ts">
 import VButton from './VButton.vue'
-import { isSelectValueValid, validateSelectOptions } from '@/validators.js'
 import { BUTTON_TYPE_NEGATIVE } from '@/constants.js'
 import VIcon from './VIcon.vue'
 import { ICON_XMARK } from '@/modules/icons.js'
 
-defineProps({
-  options: {
-    type: Array,
-    required: true,
-    validator: validateSelectOptions,
-  },
-  placeholder: {
-    type: String,
-  },
-})
+defineProps<{
+  options: { value: number | string; label: string }[]
+  placeholder: string
+}>()
 
-const model = defineModel({
-  type: [Number, String, null],
-  required: true,
-  validator: isSelectValueValid,
-})
+const model = defineModel<number | string | null>()
 </script>
 
 <template>

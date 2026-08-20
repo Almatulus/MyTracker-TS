@@ -20,18 +20,6 @@ export function isActivityItemValid({ id, name, secondsToComplete }: Activity): 
   )
 }
 
-export function validateSelectOptions(options: any[]): boolean {
-  return options.every(isSelectOptionValid)
-}
-
-function isSelectOptionValid({ value, label }: any): boolean {
-  return (isNumber(value) || isNotEmptyString(value)) && isNotEmptyString(label)
-}
-
-export function isSelectValueValid(value: string): boolean {
-  return isNotEmptyString(value) || isNumberOrNull(value)
-}
-
 export function isHourValid(value: number): boolean {
   return isNumber(value) && isBetween(value, MIDNIGHT_HOUR, HOURS_PER_DAY - 1)
 }
