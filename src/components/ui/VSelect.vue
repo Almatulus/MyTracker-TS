@@ -3,9 +3,10 @@ import VButton from './VButton.vue'
 import { BUTTON_TYPE_NEGATIVE } from '@/constants.js'
 import VIcon from './VIcon.vue'
 import { ICON_XMARK } from '@/modules/icons.js'
+import { SelectOption } from '@/types.js'
 
 defineProps<{
-  options: { value: number | string; label: string }[]
+  options: SelectOption<number | string>[]
   placeholder: string
 }>()
 
