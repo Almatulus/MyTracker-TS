@@ -1,6 +1,6 @@
-import { BUTTON_TYPES, MENU_ITEMS, HOURS_PER_DAY, MIDNIGHT_HOUR } from './constants'
+import { MENU_ITEMS, HOURS_PER_DAY, MIDNIGHT_HOUR } from './constants'
 import { ICONS } from './modules/icons'
-import type { Activity, ButtonType, MenuItem, PageName, TimelineItem } from './types'
+import type { Activity, MenuItem, PageName, TimelineItem } from './types'
 
 export function isPageValid(page: PageName): boolean {
   return MENU_ITEMS.some((menuItem) => menuItem.page === page)
@@ -8,10 +8,6 @@ export function isPageValid(page: PageName): boolean {
 
 export function isMenuItemValid(menuItem: MenuItem): boolean {
   return MENU_ITEMS.includes(menuItem)
-}
-
-export function isButtonTypeValid(type: ButtonType): boolean {
-  return BUTTON_TYPES.includes(type)
 }
 
 export function isTimeLineItemValid({ hour }: TimelineItem): boolean {

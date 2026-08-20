@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 import {
   BUTTON_TYPE_NEUTRAL,
   BUTTON_TYPE_PRIMARY,
@@ -7,8 +7,9 @@ import {
   BUTTON_TYPE_SUCCESS,
 } from '@/constants'
 import { computed } from 'vue'
+import type { ButtonType } from '@/types'
 
-const buttonType = {
+const buttonType: Record<ButtonType, string> = {
   [BUTTON_TYPE_NEUTRAL]: 'bg-gray-300',
   [BUTTON_TYPE_PRIMARY]: 'bg-blue-400 text-white',
   [BUTTON_TYPE_NEGATIVE]: 'bg-red-400 text-white',
@@ -17,15 +18,9 @@ const buttonType = {
 }
 </script>
 
-<script setup>
-import { isButtonTypeValid } from '@/validators'
-
-const props = defineProps({
-  type: {
-    type: String,
-    default: BUTTON_TYPE_NEUTRAL,
-    validator: isButtonTypeValid,
-  },
+<script setup lang="ts">
+const props = withDefaults(defineProps<{ type?: ButtonType }>(), {
+  type: BUTTON_TYPE_NEUTRAL,
 })
 
 const classes = computed(() => [
