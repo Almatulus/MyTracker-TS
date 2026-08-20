@@ -18,7 +18,7 @@ export interface State {
 export interface Activity {
   id: string
   name: string
-  secondsToComplete: number
+  secondsToComplete: number | null
 }
 
 export interface SelectOption<T = string> {

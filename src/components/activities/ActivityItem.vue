@@ -1,22 +1,16 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 import VButton from '@/components/ui/VButton.vue'
 import VSelect from '@/components/ui/VSelect.vue'
 import RemainingActivitySeconds from './RemainingActivitySeconds.vue'
-import { isActivityItemValid } from '@/validators'
 import { deleteActivity, updateActivity } from '@/modules/activities.js'
 import { PERIOD_SELECT_OPTIONS } from '@/constants.js'
 import { resetTimelineItem, timelineItems } from '@/modules/timelineItems.js'
 import VIcon from '../ui/VIcon.vue'
 import { ICON_TRASH } from '@/modules/icons.js'
+import type { Activity } from '@/types.js'
 
-const props = defineProps({
-  activity: {
-    required: true,
-    type: Object,
-    validator: isActivityItemValid,
-  },
-})
+const props = defineProps<{ activity: Activity }>()
 
 const modelValue = computed({
   get() {
@@ -32,7 +26,7 @@ const modelValue = computed({
   },
 })
 
-function resetAndDeleteActivity(activity) {
+function resetAndDeleteActivity(activity: Activity): void {
   resetTimelineItem(timelineItems.value, activity)
   deleteActivity(activity)
 }
