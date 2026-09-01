@@ -1,27 +1,21 @@
-<script setup>
-import { isActivityItemValid } from '@/validators'
+<script setup lang="ts">
 import { computed } from 'vue'
 import { calculateTrackedActivitySeconds, timelineItems } from '@/modules/timelineItems'
 import { formatSecondsWithSign } from '@/functions'
+import type { Activity } from '@/types'
 
-const props = defineProps({
-  activity: {
-    type: Object,
-    required: true,
-    validator: isActivityItemValid,
-  },
-})
+const props = defineProps<{ activity: Activity }>()
 
-const classes = computed(() => [
+const classes = computed((): string[] => [
   `rounded p-1 font-mono `,
   remainingSeconds.value >= 0 ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800',
 ])
 
-const seconds = computed(() => formatSecondsWithSign(remainingSeconds.value))
+const seconds = computed((): string => formatSecondsWithSign(remainingSeconds.value))
 const remainingSeconds = computed(
-  () =>
+  (): number =>
     calculateTrackedActivitySeconds(timelineItems.value, props.activity) -
-    props.activity.secondsToComplete,
+    (props.activity.secondsToComplete ?? 0),
 )
 </script>
 

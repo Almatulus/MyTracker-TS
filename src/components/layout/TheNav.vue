@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import NavItem from './NavItem.vue'
 import { MENU_ITEMS } from '@/constants.js'
 </script>

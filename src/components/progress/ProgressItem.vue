@@ -1,15 +1,9 @@
-<script setup>
-import { isActivityItemValid } from '@/validators'
-import { useProgress } from '@/composables/progress.ts'
+<script setup lang="ts">
+import { useProgress } from '@/composables/progress'
 import { HUNDRED_PERCENT } from '@/constants'
+import type { Activity } from '@/types'
 
-const props = defineProps({
-  activity: {
-    type: Object,
-    required: true,
-    validator: isActivityItemValid,
-  },
-})
+const props = defineProps<{ activity: Activity }>()
 
 const { colorClasses, percent, progressTag } = useProgress(props.activity)
 </script>

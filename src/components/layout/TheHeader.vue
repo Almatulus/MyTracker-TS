@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { PAGE_TIMELINE } from '@/constants'
 import { currentPage, routeTo } from '@/modules/router.js'
 import { scrollToCurrentHour } from '@/modules/timelineItems'
@@ -6,7 +6,7 @@ import VIcon from '../ui/VIcon.vue'
 import { ICON_CLOCK } from '@/modules/icons.js'
 import TheHeaderProgress from './TheHeaderProgress.vue'
 
-function handleClick() {
+function handleClick(): void {
   currentPage.value === PAGE_TIMELINE ? scrollToCurrentHour(true) : routeTo(PAGE_TIMELINE)
 }
 </script>

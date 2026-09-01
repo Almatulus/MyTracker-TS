@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import VButton from '@/components/ui/VButton.vue'
 import { BUTTON_TYPE_PRIMARY } from '@/constants'
 import { ref, nextTick } from 'vue'
@@ -9,7 +9,7 @@ import { ICON_PLUS } from '@/modules/icons.js'
 
 const activityName = ref('')
 
-async function submit() {
+async function submit(): Promise<void> {
   createActivity({
     id: generateId(),
     name: activityName.value,
@@ -25,7 +25,7 @@ async function submit() {
 </script>
 
 <template>
-  <form @submit.prevent="submit" class="sticky bottom-[64px] flex gap-2 border-t bg-white py-2">
+  <form @submit.prevent="submit" class="sticky bottom-16 flex gap-2 border-t bg-white py-2">
     <input
       v-model="activityName"
       type="text"

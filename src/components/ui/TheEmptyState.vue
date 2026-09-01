@@ -1,19 +1,15 @@
-<script setup>
+<script setup lang="ts">
 import VIcon from './VIcon.vue'
-import { isIconValid, isNotEmptyString } from '@/validators.js'
 
-defineProps({
-  text: {
-    type: String,
-    default: `You don't have any activities`,
-    validator: isNotEmptyString,
+withDefaults(
+  defineProps<{
+    iconName: string
+    text?: string
+  }>(),
+  {
+    text: `You don't have any activities`,
   },
-  iconName: {
-    type: String,
-    required: true,
-    validator: isIconValid,
-  },
-})
+)
 </script>
 
 <template>

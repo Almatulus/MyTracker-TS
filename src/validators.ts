@@ -1,6 +1,6 @@
 import { MENU_ITEMS, HOURS_PER_DAY, MIDNIGHT_HOUR } from './constants'
 import { ICONS } from './modules/icons'
-import type { Activity, PageName, TimelineItem } from './types'
+import type { PageName, TimelineItem } from './types'
 
 export function isPageValid(page: PageName): boolean {
   return MENU_ITEMS.some((menuItem) => menuItem.page === page)
@@ -8,12 +8,6 @@ export function isPageValid(page: PageName): boolean {
 
 export function isTimeLineItemValid({ hour }: TimelineItem): boolean {
   return isHourValid(hour)
-}
-
-export function isActivityItemValid({ id, name, secondsToComplete }: Activity): boolean {
-  return [isNotEmptyString(id), isNotEmptyString(name), isNumberOrNull(secondsToComplete)].every(
-    Boolean,
-  )
 }
 
 export function isHourValid(value: number): boolean {
@@ -44,14 +38,6 @@ function isNull(value: number): boolean {
   return value === null
 }
 
-function isNotEmpty(value: any): boolean {
-  return value.length > 0
-}
-
 export function isObject(value: any): boolean {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
-}
-
-export function isNotEmptyString(value: any): boolean {
-  return isString(value) && isNotEmpty(value)
 }

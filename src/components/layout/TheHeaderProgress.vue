@@ -1,10 +1,10 @@
-<script setup>
+<script setup lang="ts">
 import { HUNDRED_PERCENT, PAGE_PROGRESS } from '@/constants'
 import { routeTo } from '@/modules/router.js'
 import VIcon from '../ui/VIcon.vue'
 import { ICON_CHECK_CIRCLE } from '@/modules/icons.js'
 import { computed } from 'vue'
-import { useTotalProgress } from '@/composables/total-progress.ts'
+import { useTotalProgress } from '@/composables/total-progress'
 
 const { percent, colorClasses } = useTotalProgress()
 
