@@ -2,7 +2,7 @@ import { type ComponentPublicInstance, computed, ref, watch } from 'vue'
 import { MIDNIGHT_HOUR, HOURS_PER_DAY } from '../constants'
 import { endOfHour, isToday, now, today, toSeconds } from './time'
 import { stopTimelineItemTimer } from './timelineItemTimer'
-import type { State, TimelineItem, Activity } from '@/types'
+import type { State, TimelineItem, Activity, Hour } from '@/types'
 
 export const timelineItems = ref<TimelineItem[]>([])
 export const activeTimelineItem = computed((): TimelineItem | undefined =>
@@ -29,10 +29,10 @@ export function updateTimelineItem(
 }
 
 export function scrollToCurrentHour(isSmooth = false): void {
-  scrollToHour(today().getHours(), isSmooth)
+  scrollToHour(today().getHours() as Hour, isSmooth)
 }
 
-export function scrollToHour(hour: number, isSmooth = true): void {
+export function scrollToHour(hour: Hour, isSmooth = true): void {
   const el: HTMLBodyElement | HTMLLIElement =
     hour === MIDNIGHT_HOUR || !timelineRefs.value ? document.body : timelineRefs.value[hour].$el
 
@@ -107,7 +107,7 @@ function generateTimelineItems(): TimelineItem[] {
   const timelineItems: TimelineItem[] = []
   for (let hour = MIDNIGHT_HOUR; hour < HOURS_PER_DAY; hour++) {
     timelineItems.push({
-      hour,
+      hour: hour as Hour,
       activityId: null,
       activitySeconds: 0,
       isActive: false,
