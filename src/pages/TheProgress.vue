@@ -2,7 +2,7 @@
 import ProgressItem from '@/components/progress/ProgressItem.vue'
 import { trackedActivities } from '@/modules/activities'
 import TheEmptyState from '@/components/ui/TheEmptyState.vue'
-import { ICON_CLIPBOARD_DOCUMENT_LIST } from '@/modules/icons'
+import { IconName } from '@/types'
 </script>
 
 <template>
@@ -11,7 +11,7 @@ import { ICON_CLIPBOARD_DOCUMENT_LIST } from '@/modules/icons'
   </ul>
   <TheEmptyState
     text="You don't have any tracked activities"
-    :icon-name="ICON_CLIPBOARD_DOCUMENT_LIST"
+    :icon-name="IconName.CLIPBOARD_DOCUMENT_LIST"
     v-else
   />
 </template>

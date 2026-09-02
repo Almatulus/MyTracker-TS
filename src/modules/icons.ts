@@ -1,3 +1,4 @@
+import { IconName } from '@/types'
 import {
   ClockIcon as Clock,
   ListBulletIcon as ListBullet,
@@ -12,31 +13,19 @@ import {
   XMarkIcon as XMark,
   ClipboardDocumentListIcon as ClipboardDocumentList,
 } from '@heroicons/vue/24/solid'
+import type { Component } from 'vue'
 
-export const ICON_CLOCK = 'Clock'
-export const ICON_LIST_BULLET = 'ListBullet'
-export const ICON_CHART_BAR = 'ChartBar'
-export const ICON_TRASH = 'Trash'
-export const ICON_FACE_FROWN = 'FaceFrown'
-export const ICON_PLUS = 'Plus'
-export const ICON_CHECK_CIRCLE = 'CheckCircle'
-export const ICON_ARROW_PATH = 'ArrowPath'
-export const ICON_PAUSE = 'Pause'
-export const ICON_PLAY = 'Play'
-export const ICON_XMARK = 'XMark'
-export const ICON_CLIPBOARD_DOCUMENT_LIST = 'ClipboardDocumentList'
-
-export const ICONS = {
-  [ICON_CLOCK]: Clock,
-  [ICON_LIST_BULLET]: ListBullet,
-  [ICON_CHART_BAR]: ChartBar,
-  [ICON_TRASH]: Trash,
-  [ICON_FACE_FROWN]: FaceFrown,
-  [ICON_PLUS]: Plus,
-  [ICON_CHECK_CIRCLE]: CheckCircle,
-  [ICON_ARROW_PATH]: ArrowPath,
-  [ICON_PAUSE]: Pause,
-  [ICON_PLAY]: Play,
-  [ICON_XMARK]: XMark,
-  [ICON_CLIPBOARD_DOCUMENT_LIST]: ClipboardDocumentList,
+export const ICONS: Record<IconName, Component> = {
+  [IconName.CLOCK]: Clock,
+  [IconName.LIST_BULLET]: ListBullet,
+  [IconName.CHART_BAR]: ChartBar,
+  [IconName.TRASH]: Trash,
+  [IconName.FACE_FROWN]: FaceFrown,
+  [IconName.PLUS]: Plus,
+  [IconName.CHECK_CIRCLE]: CheckCircle,
+  [IconName.ARROW_PATH]: ArrowPath,
+  [IconName.PAUSE]: Pause,
+  [IconName.PLAY]: Play,
+  [IconName.XMARK]: XMark,
+  [IconName.CLIPBOARD_DOCUMENT_LIST]: ClipboardDocumentList,
 }

@@ -1,6 +1,5 @@
 import { generatePeriodSelectOptions } from './functions'
-import { ICON_CHART_BAR, ICON_CLOCK, ICON_LIST_BULLET } from './modules/icons'
-import type { MenuItem, ButtonType } from './types'
+import { MenuItem, ButtonType, IconName } from './types'
 
 export const LOCAL_STORAGE_KEY: string = 'AlmaTracker'
 
@@ -11,15 +10,15 @@ export const PAGE_PROGRESS = 'progress'
 export const MENU_ITEMS: MenuItem[] = [
   {
     page: PAGE_TIMELINE,
-    icon: ICON_CLOCK,
+    icon: IconName.CLOCK,
   },
   {
     page: PAGE_ACTIVITIES,
-    icon: ICON_LIST_BULLET,
+    icon: IconName.LIST_BULLET,
   },
   {
     page: PAGE_PROGRESS,
-    icon: ICON_CHART_BAR,
+    icon: IconName.CHART_BAR,
   },
 ]
 

@@ -37,7 +37,7 @@ export type PageName = typeof PAGE_TIMELINE | typeof PAGE_ACTIVITIES | typeof PA
 
 export interface MenuItem {
   page: PageName
-  icon: string
+  icon: IconName
 }
 
 export type ButtonType =
@@ -80,3 +80,18 @@ export type Hour =
   | 22
   | 23
   | 24
+
+export enum IconName {
+  CLOCK = 'Clock',
+  LIST_BULLET = 'ListBullet',
+  CHART_BAR = 'ChartBar',
+  TRASH = 'Trash',
+  FACE_FROWN = 'FaceFrown',
+  PLUS = 'Plus',
+  CHECK_CIRCLE = 'CheckCircle',
+  ARROW_PATH = 'ArrowPath',
+  PAUSE = 'Pause',
+  PLAY = 'Play',
+  XMARK = 'XMark',
+  CLIPBOARD_DOCUMENT_LIST = 'ClipboardDocumentList',
+}

@@ -5,7 +5,7 @@ import { ref, nextTick } from 'vue'
 import { generateId } from '@/functions'
 import { createActivity } from '@/modules/activities.js'
 import VIcon from '../ui/VIcon.vue'
-import { ICON_PLUS } from '@/modules/icons.js'
+import { IconName } from '@/types.js'
 
 const activityName = ref('')
 
@@ -33,7 +33,7 @@ async function submit(): Promise<void> {
       class="text-md w-full rounded p-1 outline focus:outline-blue-500"
     />
     <VButton :type="BUTTON_TYPE_PRIMARY" :disabled="!activityName.trim()">
-      <VIcon :name="ICON_PLUS" class="h-8" />
+      <VIcon :name="IconName.PLUS" class="h-8" />
     </VButton>
   </form>
 </template>

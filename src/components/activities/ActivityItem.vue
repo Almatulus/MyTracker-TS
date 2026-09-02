@@ -7,8 +7,7 @@ import { deleteActivity, updateActivity } from '@/modules/activities.js'
 import { BUTTON_TYPE_NEGATIVE, PERIOD_SELECT_OPTIONS } from '@/constants.js'
 import { resetTimelineItem, timelineItems } from '@/modules/timelineItems.js'
 import VIcon from '../ui/VIcon.vue'
-import { ICON_TRASH } from '@/modules/icons.js'
-import type { Activity } from '@/types.js'
+import { IconName, type Activity } from '@/types.js'
 
 const props = defineProps<{ activity: Activity }>()
 
@@ -37,7 +36,7 @@ function resetAndDeleteActivity(activity: Activity): void {
     <div class="flex items-center justify-between">
       <span class="text-l truncate">{{ activity.name }}</span>
       <VButton @click="resetAndDeleteActivity(activity)" :type="BUTTON_TYPE_NEGATIVE" class="p-1">
-        <VIcon :name="ICON_TRASH" class="h-6" />
+        <VIcon :name="IconName.TRASH" class="h-6" />
       </VButton>
     </div>
     <VSelect

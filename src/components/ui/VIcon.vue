@@ -1,14 +1,10 @@
-<script setup>
+<script setup lang="ts">
 import { ICONS } from '@/modules/icons'
-import { isIconValid } from '@/validators'
+import type { IconName } from '@/types'
 
-defineProps({
-  name: {
-    type: String,
-    required: true,
-    validator: isIconValid,
-  },
-})
+defineProps<{
+  name: IconName
+}>()
 </script>
 
 <template>
