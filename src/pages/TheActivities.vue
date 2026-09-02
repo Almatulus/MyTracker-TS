@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import ActivityItem from '@/components/activities/ActivityItem.vue'
 import TheActivityForm from '@/components/activities/TheActivityForm.vue'
 import TheEmptyState from '@/components/ui/TheEmptyState.vue'

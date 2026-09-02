@@ -1,19 +1,15 @@
-<script setup>
+<script setup lang="ts">
 import VSelect from '../ui/VSelect.vue'
-import { isTimeLineItemValid } from '@/validators.js'
 import TimelineHour from './TimelineHour.vue'
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import TimelineStopWatch from './TimelineStopWatch.vue'
 import { activitySelectOptions } from '@/modules/activities.js'
 import { scrollToHour, updateTimelineItem } from '@/modules/timelineItems.js'
+import type { TimelineItem } from '@/types.js'
 
-const props = defineProps({
-  timelineItem: {
-    type: Object,
-    required: true,
-    validator: isTimeLineItemValid,
-  },
-})
+const props = defineProps<{
+  timelineItem: TimelineItem
+}>()
 
 const modelValue = computed({
   get() {

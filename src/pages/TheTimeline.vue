@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import TimelineItem from '@/components/timeline/TimelineItem.vue'
 import { onActivated } from 'vue'
 import { timelineItems, timelineRefs } from '@/modules/timelineItems'
@@ -14,7 +14,7 @@ onActivated(scrollToCurrentHour)
     <ul>
       <TimelineItem
         v-for="timeline in timelineItems"
-        :key="timeline"
+        :key="timeline.hour"
         :timeline-item="timeline"
         ref="timelineRefs"
       />

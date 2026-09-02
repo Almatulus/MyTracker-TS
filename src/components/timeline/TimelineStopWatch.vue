@@ -1,5 +1,4 @@
-<script setup>
-import { isTimeLineItemValid } from '@/validators.js'
+<script setup lang="ts">
 import VButton from '../ui/VButton.vue'
 import { computed } from 'vue'
 import { formatSeconds } from '@/functions.js'
@@ -13,16 +12,13 @@ import {
 } from '@/modules/timelineItemTimer.js'
 import { now } from '@/modules/time.js'
 import { BUTTON_TYPE_DANGER, BUTTON_TYPE_NEGATIVE, BUTTON_TYPE_SUCCESS } from '@/constants.js'
+import type { TimelineItem } from '@/types.js'
 
-const props = defineProps({
-  timelineItem: {
-    type: Object,
-    required: true,
-    validator: isTimeLineItemValid,
-  },
-})
+const props = defineProps<{
+  timelineItem: TimelineItem
+}>()
 
-const formattedSeconds = computed(() => formatSeconds(props.timelineItem.activitySeconds))
+const formattedSeconds = computed((): string => formatSeconds(props.timelineItem.activitySeconds))
 </script>
 
 <template>

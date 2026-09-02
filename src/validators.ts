@@ -1,17 +1,9 @@
-import { MENU_ITEMS, HOURS_PER_DAY, MIDNIGHT_HOUR } from './constants'
+import { MENU_ITEMS } from './constants'
 import { ICONS } from './modules/icons'
-import type { PageName, TimelineItem } from './types'
+import type { PageName } from './types'
 
 export function isPageValid(page: PageName): boolean {
   return MENU_ITEMS.some((menuItem) => menuItem.page === page)
-}
-
-export function isTimeLineItemValid({ hour }: TimelineItem): boolean {
-  return isHourValid(hour)
-}
-
-export function isHourValid(value: number): boolean {
-  return isNumber(value) && isBetween(value, MIDNIGHT_HOUR, HOURS_PER_DAY - 1)
 }
 
 export function isIconValid(icon: any): boolean {
@@ -20,22 +12,6 @@ export function isIconValid(icon: any): boolean {
 
 export function isNumber(value: number): boolean {
   return typeof value === 'number'
-}
-
-function isNumberOrNull(value: any): boolean {
-  return isNumber(value) || isNull(value)
-}
-
-function isString(value: string): boolean {
-  return typeof value === 'string'
-}
-
-function isBetween(value: number, start: number, end: number): boolean {
-  return value >= start && value <= end
-}
-
-function isNull(value: number): boolean {
-  return value === null
 }
 
 export function isObject(value: any): boolean {
