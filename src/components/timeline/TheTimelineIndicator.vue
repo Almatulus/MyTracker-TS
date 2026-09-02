@@ -1,16 +1,16 @@
-<script setup>
+<script setup lang="ts">
 import { HUNDRED_PERCENT } from '@/constants'
 import { computed, ref } from 'vue'
 import { secondsSinceMidnightInPercent } from '@/modules/time'
 
-const indicatorRef = ref()
+const indicatorRef = ref<HTMLHRElement | null>(null)
 
 const topOffset = computed(
-  () => (secondsSinceMidnightInPercent.value * getTimelineHeight()) / HUNDRED_PERCENT,
+  (): number => (secondsSinceMidnightInPercent.value * getTimelineHeight()) / HUNDRED_PERCENT,
 )
 
-function getTimelineHeight() {
-  return indicatorRef.value?.parentNode.getBoundingClientRect().height
+function getTimelineHeight(): number {
+  return indicatorRef.value?.parentElement?.getBoundingClientRect().height ?? 0
 }
 </script>
 

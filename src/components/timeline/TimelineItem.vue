@@ -23,12 +23,6 @@ const modelValue = computed({
     updateTimelineItem(props.timelineItem, { activityId: val })
   },
 })
-
-const liRef = ref(null)
-
-defineExpose({
-  liRef,
-})
 </script>
 
 <template>

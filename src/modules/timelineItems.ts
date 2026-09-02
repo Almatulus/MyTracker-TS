@@ -1,4 +1,4 @@
-import { computed, ref, watch } from 'vue'
+import { type ComponentPublicInstance, computed, ref, watch } from 'vue'
 import { MIDNIGHT_HOUR, HOURS_PER_DAY } from '../constants'
 import { endOfHour, isToday, now, today, toSeconds } from './time'
 import { stopTimelineItemTimer } from './timelineItemTimer'
@@ -9,7 +9,7 @@ export const activeTimelineItem = computed((): TimelineItem | undefined =>
   timelineItems.value.find((timelineItem): boolean => timelineItem.isActive),
 )
 
-export const timelineRefs = ref<any>([])
+export const timelineRefs = ref<ComponentPublicInstance[] | null>(null)
 
 watch<Date>(now, (after, before): void => {
   if (activeTimelineItem.value && activeTimelineItem.value.hour !== after.getHours()) {
@@ -33,7 +33,8 @@ export function scrollToCurrentHour(isSmooth = false): void {
 }
 
 export function scrollToHour(hour: number, isSmooth = true): void {
-  const el: any = hour === MIDNIGHT_HOUR ? document.body : timelineRefs.value[hour].liRef
+  const el: HTMLBodyElement | HTMLLIElement =
+    hour === MIDNIGHT_HOUR || !timelineRefs.value ? document.body : timelineRefs.value[hour].$el
 
   el.scrollIntoView({
     block: 'center',

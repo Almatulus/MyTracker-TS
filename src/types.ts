@@ -1,3 +1,4 @@
+import { ComponentPublicInstance } from 'vue'
 import {
   BUTTON_TYPE_DANGER,
   BUTTON_TYPE_NEGATIVE,
