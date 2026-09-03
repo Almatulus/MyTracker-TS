@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import VButton from '@/components/ui/VButton.vue'
-import { BUTTON_TYPE_PRIMARY } from '@/constants'
 import { ref, nextTick } from 'vue'
 import { generateId } from '@/functions'
 import { createActivity } from '@/modules/activities.js'
 import VIcon from '../ui/VIcon.vue'
-import { IconName } from '@/types.js'
+import { IconName, ButtonType } from '@/types.js'
 
 const activityName = ref('')
 
@@ -32,7 +31,7 @@ async function submit(): Promise<void> {
       placeholder="Type action name"
       class="text-md w-full rounded p-1 outline focus:outline-blue-500"
     />
-    <VButton :type="BUTTON_TYPE_PRIMARY" :disabled="!activityName.trim()">
+    <VButton :type="ButtonType.primary" :disabled="!activityName.trim()">
       <VIcon :name="IconName.PLUS" class="h-8" />
     </VButton>
   </form>

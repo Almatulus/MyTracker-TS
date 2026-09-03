@@ -10,8 +10,7 @@ import {
   stopTimelineItemTimer,
 } from '@/modules/timelineItemTimer.js'
 import { now } from '@/modules/time.js'
-import { BUTTON_TYPE_DANGER, BUTTON_TYPE_NEGATIVE, BUTTON_TYPE_SUCCESS } from '@/constants.js'
-import { IconName, type TimelineItem } from '@/types.js'
+import { IconName, ButtonType, type TimelineItem } from '@/types.js'
 
 const props = defineProps<{
   timelineItem: TimelineItem
@@ -25,7 +24,7 @@ const formattedSeconds = computed((): string => formatSeconds(props.timelineItem
     <VButton
       :disabled="!timelineItem.activitySeconds"
       @click="resetTimelineItemTimer(props.timelineItem)"
-      :type="BUTTON_TYPE_NEGATIVE"
+      :type="ButtonType.negative"
       class="p-1"
     >
       <VIcon :name="IconName.ARROW_PATH" />
@@ -38,7 +37,7 @@ const formattedSeconds = computed((): string => formatSeconds(props.timelineItem
     <VButton
       v-if="isTimerRunning && timelineItem.hour === now.getHours()"
       @click="stopTimelineItemTimer"
-      :type="BUTTON_TYPE_DANGER"
+      :type="ButtonType.danger"
       class="p-1"
     >
       <VIcon :name="IconName.PAUSE" />
@@ -48,7 +47,7 @@ const formattedSeconds = computed((): string => formatSeconds(props.timelineItem
       v-else
       @click="startTimelineItemTimer(timelineItem)"
       :disabled="timelineItem.hour !== now.getHours()"
-      :type="BUTTON_TYPE_SUCCESS"
+      :type="ButtonType.success"
       class="p-1"
     >
       <VIcon :name="IconName.PLAY" />

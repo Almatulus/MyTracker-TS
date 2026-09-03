@@ -1,11 +1,3 @@
-import {
-  BUTTON_TYPE_DANGER,
-  BUTTON_TYPE_NEGATIVE,
-  BUTTON_TYPE_NEUTRAL,
-  BUTTON_TYPE_PRIMARY,
-  BUTTON_TYPE_SUCCESS,
-} from './constants'
-
 export interface State {
   timelineItems: TimelineItem[]
   activities: Activity[]
@@ -41,12 +33,13 @@ export interface MenuItem {
   icon: IconName
 }
 
-export type ButtonType =
-  | typeof BUTTON_TYPE_NEUTRAL
-  | typeof BUTTON_TYPE_PRIMARY
-  | typeof BUTTON_TYPE_DANGER
-  | typeof BUTTON_TYPE_NEGATIVE
-  | typeof BUTTON_TYPE_SUCCESS
+export enum ButtonType {
+  neutral = 'neutral',
+  primary = 'primary',
+  danger = 'danger',
+  negative = 'negative',
+  success = 'success',
+}
 
 export enum ProgressColorClass {
   RED = 'bg-red-500',

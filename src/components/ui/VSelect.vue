@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import VButton from './VButton.vue'
-import { BUTTON_TYPE_NEGATIVE } from '@/constants.js'
 import VIcon from './VIcon.vue'
-import { IconName, type SelectOption } from '@/types.js'
+import { IconName, ButtonType, type SelectOption } from '@/types.js'
 
 defineProps<{
   options: SelectOption<number | string>[]
@@ -20,7 +19,7 @@ const model = defineModel<number | string | null>()
         {{ label }}
       </option>
     </select>
-    <VButton :type="BUTTON_TYPE_NEGATIVE" @click="model = null">
+    <VButton :type="ButtonType.negative" @click="model = null">
       <VIcon :name="IconName.XMARK" class="h-8" />
     </VButton>
   </div>

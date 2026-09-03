@@ -1,26 +1,19 @@
 <script lang="ts">
-import {
-  BUTTON_TYPE_NEUTRAL,
-  BUTTON_TYPE_PRIMARY,
-  BUTTON_TYPE_DANGER,
-  BUTTON_TYPE_NEGATIVE,
-  BUTTON_TYPE_SUCCESS,
-} from '@/constants'
 import { computed } from 'vue'
-import type { ButtonType } from '@/types'
+import { ButtonType } from '@/types'
 
 const buttonType: Record<ButtonType, string> = {
-  [BUTTON_TYPE_NEUTRAL]: 'bg-gray-300',
-  [BUTTON_TYPE_PRIMARY]: 'bg-blue-400 text-white',
-  [BUTTON_TYPE_NEGATIVE]: 'bg-red-400 text-white',
-  [BUTTON_TYPE_DANGER]: 'bg-yellow-400 text-black',
-  [BUTTON_TYPE_SUCCESS]: 'bg-green-400 text-white',
+  [ButtonType.neutral]: 'bg-gray-300',
+  [ButtonType.primary]: 'bg-blue-400 text-white',
+  [ButtonType.negative]: 'bg-red-400 text-white',
+  [ButtonType.danger]: 'bg-yellow-400 text-black',
+  [ButtonType.success]: 'bg-green-400 text-white',
 }
 </script>
 
 <script setup lang="ts">
 const props = withDefaults(defineProps<{ type?: ButtonType }>(), {
-  type: BUTTON_TYPE_NEUTRAL,
+  type: ButtonType.neutral,
 })
 
 const classes = computed(() => [
