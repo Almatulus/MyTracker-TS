@@ -54,7 +54,8 @@ export function resetTimelineItem(timelineItems: TimelineItem[], activity: Activ
     (timelineItem: TimelineItem): void => {
       updateTimelineItem(timelineItem, {
         activityId: null,
-        activitySeconds: timelineItems.hour === today().getHours() ? activity.activitySeconds : 0,
+        activitySeconds:
+          timelineItem.hour === today().getHours() ? (activity.secondsToComplete ?? 0) : 0,
       })
     },
   )
@@ -91,16 +92,17 @@ function resetTimelineItems(): void {
 }
 
 function syncIdleSeconds(lastActiveAt: Date): void {
-  updateTimelineItem(activeTimelineItem.value as any, {
-    activitySeconds:
-      (activeTimelineItem.value as any).activitySeconds + calculateIdleSeconds(lastActiveAt),
+  if (!activeTimelineItem.value) return
+
+  updateTimelineItem(activeTimelineItem.value, {
+    activitySeconds: activeTimelineItem.value.activitySeconds + calculateIdleSeconds(lastActiveAt),
   })
 }
 
 function calculateIdleSeconds(lastActiveAt: Date): number {
   return lastActiveAt.getHours() === today().getHours()
-    ? toSeconds((today() as any) - (lastActiveAt as any))
-    : toSeconds((endOfHour(lastActiveAt) as any) - (lastActiveAt as any))
+    ? toSeconds(today().getTime() - lastActiveAt.getTime())
+    : toSeconds(endOfHour(lastActiveAt).getTime() - lastActiveAt.getTime())
 }
 
 function generateTimelineItems(): TimelineItem[] {

@@ -31,7 +31,7 @@ export function isToday(date: Date): boolean {
 }
 
 const secondsSinceMidnight = computed(
-  (): number => ((now.value as any) - midnight.value) / MILLISECONDS_IN_SECOND,
+  (): number => (now.value.getTime() - midnight.value) / MILLISECONDS_IN_SECOND,
 )
 
 export function startCurrentDateTimer(): void {
