@@ -1,6 +1,6 @@
 import { generatePeriodSelectOptions } from './functions'
 import type { MenuItem } from './types'
-import { PageName, ButtonType, IconName } from './types'
+import { PageName, IconName } from './types'
 
 export const LOCAL_STORAGE_KEY: string = 'AlmaTracker'
 
@@ -17,14 +17,6 @@ export const MENU_ITEMS: MenuItem[] = [
     page: PageName.progress,
     icon: IconName.CHART_BAR,
   },
-]
-
-export const BUTTON_TYPES: ButtonType[] = [
-  ButtonType.neutral,
-  ButtonType.primary,
-  ButtonType.danger,
-  ButtonType.negative,
-  ButtonType.success,
 ]
 
 export const MILLISECONDS_IN_SECOND = 1000

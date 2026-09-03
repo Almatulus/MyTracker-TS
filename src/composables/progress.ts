@@ -20,7 +20,7 @@ export function useProgress(activity: Activity): {
 
   const progressTag = computed(
     (): string =>
-      `${formatSeconds(calculateTrackedActivitySeconds(timelineItems.value, activity))} / ${formatSeconds(activity.secondsToComplete)}`,
+      `${formatSeconds(calculateTrackedActivitySeconds(timelineItems.value, activity))} / ${formatSeconds(activity.secondsToComplete ?? 0)}`,
   )
 
   return {

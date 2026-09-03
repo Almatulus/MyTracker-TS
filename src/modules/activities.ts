@@ -32,6 +32,10 @@ export function calculateActivityCompletionPercentage(
   { secondsToComplete }: Activity,
   trackedSeconds: number,
 ): number {
+  if (secondsToComplete === null || secondsToComplete === 0) {
+    return 0
+  }
+
   return Math.floor((trackedSeconds * HUNDRED_PERCENT) / secondsToComplete)
 }
 
@@ -41,7 +45,7 @@ export function calculateCompletionPercentage(totalTrackedSeconds: number): numb
 
 const totalActivitySecondsToComplete = computed<number>(() => {
   return trackedActivities.value
-    .map(({ secondsToComplete }: Activity): number => secondsToComplete)
+    .map(({ secondsToComplete }: Activity): number => secondsToComplete ?? 0)
     .reduce((total, seconds): number => {
       total += seconds
       return total

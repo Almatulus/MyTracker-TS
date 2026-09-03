@@ -3,7 +3,7 @@ import { updateTimelineItem, activeTimelineItem } from './timelineItems'
 import { MILLISECONDS_IN_SECOND } from '../constants'
 import type { TimelineItem } from '@/types'
 
-const timelineItemTimer = ref<number | undefined>()
+const timelineItemTimer = ref<NodeJS.Timeout | undefined>()
 export const isTimerRunning = ref<boolean>(false)
 
 export function startTimelineItemTimer(timelineItem?: TimelineItem): void {

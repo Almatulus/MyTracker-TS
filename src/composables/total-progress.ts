@@ -13,7 +13,7 @@ export function useTotalProgress(): {
       .map((activity): number =>
         Math.min(
           calculateTrackedActivitySeconds(timelineItems.value, activity),
-          activity.secondsToComplete,
+          activity.secondsToComplete ?? 0,
         ),
       )
       .reduce((total, seconds): number => total + seconds, 0)

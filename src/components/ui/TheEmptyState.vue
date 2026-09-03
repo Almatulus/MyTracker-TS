@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import type { IconName } from '@/types.js'
 import VIcon from './VIcon.vue'
 
 withDefaults(
   defineProps<{
-    iconName: string
+    iconName: IconName
     text?: string
   }>(),
   {
