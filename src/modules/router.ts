@@ -1,6 +1,5 @@
 import { ref } from 'vue'
-import { PAGE_ACTIVITIES, PAGE_PROGRESS, PAGE_TIMELINE } from '../constants'
-import { isPageValid } from '../validators.js'
+import { MENU_ITEMS, PAGE_ACTIVITIES, PAGE_PROGRESS, PAGE_TIMELINE } from '../constants'
 import TheTimeline from '../pages/TheTimeline.vue'
 import TheActivities from '../pages/TheActivities.vue'
 import TheProgress from '../pages/TheProgress.vue'
@@ -16,7 +15,7 @@ export const routes: Record<PageName, Component> = {
 function normalizeHash(): PageName {
   const page = window.location.hash.slice(1)
 
-  if (isPageValid(page)) {
+  if (MENU_ITEMS.some((menuItem) => menuItem.page === page)) {
     return page as PageName
   }
 
