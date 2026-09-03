@@ -2,9 +2,8 @@
 import { routeTo, currentPage } from '@/modules/router.js'
 import { computed } from 'vue'
 import VIcon from '../ui/VIcon.vue'
-import { PAGE_TIMELINE } from '@/constants.js'
 import { scrollToCurrentHour } from '@/modules/timelineItems.js'
-import type { MenuItem } from '@/types.js'
+import { type MenuItem, PageName } from '@/types.js'
 
 const props = defineProps<{
   menuItem: MenuItem
@@ -16,7 +15,7 @@ const classes = computed((): string[] => [
 ])
 
 function handleClick(): void {
-  currentPage.value === PAGE_TIMELINE && props.menuItem.page === PAGE_TIMELINE
+  currentPage.value === PageName.timeline && props.menuItem.page === PageName.timeline
     ? scrollToCurrentHour(true)
     : routeTo(props.menuItem.page)
 }

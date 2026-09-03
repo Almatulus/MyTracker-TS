@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { HUNDRED_PERCENT, PAGE_PROGRESS } from '@/constants'
+import { HUNDRED_PERCENT } from '@/constants'
 import { routeTo } from '@/modules/router.js'
 import VIcon from '../ui/VIcon.vue'
 import { computed } from 'vue'
 import { useTotalProgress } from '@/composables/total-progress'
-import { IconName } from '@/types.js'
+import { IconName, PageName } from '@/types.js'
 
 const { percent, colorClasses } = useTotalProgress()
 
@@ -12,7 +12,7 @@ const classes = computed(() => ['h-3 w-3 rounded-full', colorClasses.value])
 </script>
 
 <template>
-  <a :href="`#${PAGE_PROGRESS}`" class="text-sm" @click="routeTo(PAGE_PROGRESS)">
+  <a :href="`#${PageName.progress}`" class="text-sm" @click="routeTo(PageName.progress)">
     <div v-if="percent < HUNDRED_PERCENT" class="flex items-center gap-1 font-medium">
       Progress: {{ percent }}%
       <div :class="classes"></div>

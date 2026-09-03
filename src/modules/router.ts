@@ -1,15 +1,14 @@
-import { ref } from 'vue'
-import { MENU_ITEMS, PAGE_ACTIVITIES, PAGE_PROGRESS, PAGE_TIMELINE } from '../constants'
+import { ref, type Component } from 'vue'
+import { MENU_ITEMS } from '../constants'
 import TheTimeline from '../pages/TheTimeline.vue'
 import TheActivities from '../pages/TheActivities.vue'
 import TheProgress from '../pages/TheProgress.vue'
-import type { PageName } from '../types'
-import type { Component } from 'vue'
+import { PageName } from '../types'
 
 export const routes: Record<PageName, Component> = {
-  [PAGE_TIMELINE]: TheTimeline,
-  [PAGE_ACTIVITIES]: TheActivities,
-  [PAGE_PROGRESS]: TheProgress,
+  [PageName.timeline]: TheTimeline,
+  [PageName.activities]: TheActivities,
+  [PageName.progress]: TheProgress,
 }
 
 function normalizeHash(): PageName {
@@ -19,9 +18,9 @@ function normalizeHash(): PageName {
     return page as PageName
   }
 
-  window.location.hash = PAGE_TIMELINE
+  window.location.hash = PageName.timeline
 
-  return PAGE_TIMELINE
+  return PageName.timeline
 }
 
 export const currentPage = ref<PageName>(normalizeHash())

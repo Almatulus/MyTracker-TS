@@ -4,9 +4,6 @@ import {
   BUTTON_TYPE_NEUTRAL,
   BUTTON_TYPE_PRIMARY,
   BUTTON_TYPE_SUCCESS,
-  PAGE_ACTIVITIES,
-  PAGE_PROGRESS,
-  PAGE_TIMELINE,
 } from './constants'
 
 export interface State {
@@ -33,7 +30,11 @@ export interface TimelineItem {
   isActive: boolean
 }
 
-export type PageName = typeof PAGE_TIMELINE | typeof PAGE_ACTIVITIES | typeof PAGE_PROGRESS
+export enum PageName {
+  timeline = 'timeline',
+  activities = 'activities',
+  progress = 'progress',
+}
 
 export interface MenuItem {
   page: PageName
